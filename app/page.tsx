@@ -1,64 +1,120 @@
-import Image from "next/image";
+import Link from "next/link";
+import {
+  ChevronRight,
+  GraduationCap,
+  Stamp,
+  LineChart,
+  RefreshCw,
+  type LucideIcon,
+} from "lucide-react";
+import { SiteHeader } from "./components/SiteHeader";
+
+/**
+ * Screen S001 — 랜딩 / 데모 진입 (역할 선택)
+ * 세 여정(교원·발급·정책)을 하나의 데모에서 시연하도록 진입 시점을 고르는 허브.
+ * 데모 루프(발급 → 교원 활용 → 정책 환류 → 다시 교원)의 홈베이스.
+ */
+
+type Role = {
+  id: string;
+  href: string;
+  icon: LucideIcon;
+  title: string;
+  description: string;
+};
+
+const roles: Role[] = [
+  {
+    id: "교원",
+    href: "/portal",
+    icon: GraduationCap,
+    title: "교원",
+    description: "내 배지와 성장 지도를 한눈에 확인하고, 다음 성장을 추천받아요.",
+  },
+  {
+    id: "발급 담당자",
+    href: "/console",
+    icon: Stamp,
+    title: "발급 담당자",
+    description: "이수자에게 배지를 발급하고, 표준 크리덴셜로 공식 발행해요.",
+  },
+  {
+    id: "정책 담당자",
+    href: "/policy",
+    icon: LineChart,
+    title: "정책 담당자",
+    description: "청 전체 성과를 대시보드로 조망하고, 연수 정책으로 환류해요.",
+  },
+];
+
+function RoleCard({ role }: { role: Role }) {
+  const Icon = role.icon;
+  return (
+    <Link
+      href={role.href}
+      className="group flex flex-col rounded-lg border border-border-subtle bg-canvas p-6 transition-shadow duration-150 ease-in-out hover:shadow-[var(--shadow-subtle)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+    >
+      <span className="flex h-12 w-12 items-center justify-center rounded-md bg-surface text-foreground">
+        <Icon size={24} strokeWidth={1.75} />
+      </span>
+      <h3 className="mt-5 text-[17px] font-bold leading-[1.41] text-foreground">
+        {role.title}
+      </h3>
+      <p className="mt-1.5 flex-1 text-[14px] leading-[1.55] text-muted">
+        {role.description}
+      </p>
+      <span className="mt-6 inline-flex items-center gap-1 text-[14px] font-medium text-brand">
+        살펴보기
+        <ChevronRight
+          size={16}
+          strokeWidth={2}
+          className="transition-transform duration-150 ease-in-out group-hover:translate-x-0.5"
+        />
+      </span>
+    </Link>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="flex flex-1 flex-col">
+      <SiteHeader />
+      <main className="mx-auto w-full max-w-[1080px] px-5 md:px-6">
+        <section className="pt-16 pb-10 md:pt-24 md:pb-14">
+          <h1 className="max-w-[38rem] text-[26px] font-bold leading-[1.38] tracking-[-0.4px] text-foreground md:text-[32px]">
+            교원·학생·교직원의 성장을 한곳에 모으고,
+            <br className="hidden sm:block" /> 서울시교육청이 공식 인증합니다.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+        </section>
+
+        <section>
+          <h2 className="text-[15px] font-medium text-muted">
+            어떤 시점으로 살펴볼까요?
+          </h2>
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {roles.map((role) => (
+              <RoleCard key={role.id} role={role} />
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-10 mb-16">
+          <div className="flex items-center gap-2.5 rounded-md bg-surface-dim px-4 py-3">
+            <RefreshCw
+              size={16}
+              strokeWidth={2}
+              className="shrink-0 text-caption"
+              aria-hidden
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+            <p className="text-[13px] leading-[1.5] text-muted">
+              데모는{" "}
+              <span className="font-medium text-foreground">
+                발급 → 교원 활용 → 정책 환류 → 다시 교원
+              </span>{" "}
+              순서로 이어져요. 어느 시점에서 시작해도 괜찮아요.
+            </p>
+          </div>
+        </section>
       </main>
     </div>
   );
