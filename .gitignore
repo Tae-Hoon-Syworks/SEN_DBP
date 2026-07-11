@@ -19,6 +19,11 @@ build/
 out/
 *.tsbuildinfo
 
+# ── Next.js ───────────────────────────────────
+.next/
+.turbo/
+next-env.d.ts
+
 # ── Environment / secrets ─────────────────────
 .env
 .env.*
