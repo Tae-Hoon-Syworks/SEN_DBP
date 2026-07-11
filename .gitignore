@@ -1,0 +1,58 @@
+# ── Dependencies ──────────────────────────────
+node_modules/
+vendor/
+.pnp/
+.pnp.js
+
+# ── Python ────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.Python
+
+# ── Build / dist ──────────────────────────────
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# ── Environment / secrets ─────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ── Logs ──────────────────────────────────────
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ── Databases ─────────────────────────────────
+*.sqlite
+*.sqlite3
+*.db
+
+# ── OS files ──────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Editor / IDE ──────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Claude Code (로컬 설정) ────────────────────
+.claude/
+
+# ── Test / coverage ───────────────────────────
+coverage/
+.pytest_cache/
+.cache/
