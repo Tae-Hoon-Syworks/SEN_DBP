@@ -1,12 +1,15 @@
-import { ComingSoon } from "../components/ComingSoon";
+import { ConsoleHeader } from "./ConsoleHeader";
+import { IssuingConsole } from "./IssuingConsole";
 
-// S006 발급 콘솔(현황·발급 시작) — 발급 여정 진입점. 목업 예정.
+/**
+ * Screen S006 — 발급 콘솔 (현황 · 발급 시작)
+ * 발급 현황 요약과 진행 중 배치를 보여주고 새 발급(S007)을 시작시킨다. (발급 여정 ①)
+ */
 export default function ConsolePage() {
   return (
-    <ComingSoon
-      screenId="S006 · 발급 여정"
-      title="발급 콘솔 (현황 · 발급 시작)"
-      description="발급 현황을 조망하고 새 배지 발급을 시작하는 화면이에요. 곧 준비됩니다."
-    />
+    <div className="flex flex-1 flex-col">
+      <ConsoleHeader />
+      <IssuingConsole />
+    </div>
   );
 }
