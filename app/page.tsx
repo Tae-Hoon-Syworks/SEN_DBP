@@ -82,7 +82,7 @@ export default function Home() {
       <main className="mx-auto w-full max-w-[1080px] px-5 md:px-6">
         <section className="pt-16 pb-10 md:pt-24 md:pb-14">
           <h1 className="max-w-[38rem] text-[26px] font-bold leading-[1.38] tracking-[-0.4px] text-foreground md:text-[32px]">
-            교원·학생·교직원의 성장을 한곳에 모으고,
+            교원·학생·직원의 성장을 한곳에 모으고,
             <br className="hidden sm:block" /> 서울시교육청이 공식 인증합니다.
           </h1>
         </section>

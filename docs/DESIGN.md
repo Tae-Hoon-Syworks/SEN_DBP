@@ -73,7 +73,7 @@ tokens:
 
 SEN배지's interface should feel like an official record desk that also happens to be a warm one — the place where your growth is quietly filed, dated, and vouched for by the Seoul Metropolitan Office of Education. The page opens on pure white (`#ffffff`) with a single decisive accent: **SEN Blue `#175CD3`** — a confident institutional blue that carries the weight of an official seal without turning cold. Body text sits in achromatic grays (`#333` for headings, lighter grays for metadata), so the one sustained color a user encounters reads as authority, not decoration. The blue is scarce on purpose: when it appears, it means *this is official*.
 
-SEN배지 does not chase the marketing-forward, self-promotional look of consumer badge platforms. The surface is calm and record-first: a badge, its issuer, its date, its validity — the facts that make the record trustworthy — are what fill the frame, on the assumption that the user came to *see what they've earned and prove it*, not to be hyped. Warmth lives in the undertone (soft `-요` copy, breathing room, growth that "accumulates" rather than "competes"), while the dominant note stays official-trust. Typography uses **Pretendard** — a humanist Korean-first sans that reads clearly for the adult professionals (교원·교직원) who use this — with generous line-height so dense factual metadata never feels bureaucratic.
+SEN배지 does not chase the marketing-forward, self-promotional look of consumer badge platforms. The surface is calm and record-first: a badge, its issuer, its date, its validity — the facts that make the record trustworthy — are what fill the frame, on the assumption that the user came to *see what they've earned and prove it*, not to be hyped. Warmth lives in the undertone (soft `-요` copy, breathing room, growth that "accumulates" rather than "competes"), while the dominant note stays official-trust. Typography uses **Pretendard** — a humanist Korean-first sans that reads clearly for the adult professionals (교원·직원) who use this — with generous line-height so dense factual metadata never feels bureaucratic.
 
 **Key Characteristics:**
 - SEN Blue (`#175CD3`) as the singular brand accent — reserved for official/verified moments, never spent on decoration
@@ -404,7 +404,7 @@ SEN Blue appears on three roles only: (1) the wordmark itself, (2) verification 
 
 SEN배지 speaks like **a trustworthy official guide at the Seoul Metropolitan Office of Education** — it files your growth, dates it, and vouches for it officially, yet it explains unfamiliar concepts in plain human words and stays beside the user. Warmth is the undertone; the dominant note is the trust of an official endorsement. A badge is framed not as "a mission to clear" or "an asset to show off," but as **"a record of growth that an official institution has certified."** The default register is soft 존댓말 (`~해요`); verification and legal copy shift up to formal `~합니다` (격식 5).
 
-Where competitor badge platforms lean self-promotional ("자랑하세요 / showcase"), SEN배지 stays quiet and official. It treats teachers and staff (교원·교직원) as the professionals they are — never lecturing, never nagging like a training-completion coach, never cold like a government notice.
+Where competitor badge platforms lean self-promotional ("자랑하세요 / showcase"), SEN배지 stays quiet and official. It treats teachers and staff (교원·직원) as the professionals they are — never lecturing, never nagging like a training-completion coach, never cold like a government notice.
 
 | Context | Tone (Korean example copy preserved) |
 |---|---|
@@ -414,7 +414,7 @@ Where competitor badge platforms lean self-promotional ("자랑하세요 / showc
 | Badge detail & verification | **Officiality + accuracy at maximum (격식 5).** Facts stated plainly. (`발급기관 서울시교육청 · 발급일 2026.03.12 · 현재 유효. 이 배지의 진위는 공개 검증 링크로 확인할 수 있습니다.`) |
 | Error / guidance | Lower the formality, raise warmth and clarity to ease the moment. (`배지를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.`) |
 | Push notification | Minimal and calm; no nagging, no streak pressure. (`새 배지가 도착했어요. 성장 기록에 한 걸음이 더해졌습니다.`) |
-| Landing / intro | Officiality and a growth narrative together; no marketing exaggeration. (`교원·학생·교직원의 성장을 한곳에 모으고, 서울시교육청이 공식 인증합니다.`) |
+| Landing / intro | Officiality and a growth narrative together; no marketing exaggeration. (`교원·학생·직원의 성장을 한곳에 모으고, 서울시교육청이 공식 인증합니다.`) |
 | CTAs | Guiding, not commanding. Verb-based but never pushy (`오늘 배지 확인하기`, `진위 확인`, `살펴보기`). |
 
 **Forbidden phrases.** Cold-notice tone — `귀하`, `~함을 알려드립니다`, `~하시기 바랍니다`. Coach-nagging — `완주하세요`, `힘내요`, `도전`, `미션`, `챌린지` (with `🔥`/`💪`). English jargon — `크리덴셜`, `큐레이션`, `포트폴리오 빌더`, `레벨업` (translate to `인증`, `성장 기록/모음`). Self-PR / marketing — `showcase`, `자랑하세요`, `뽐내세요`. Childish over-praise for adult professionals — `대단해요!`, `최고예요!`, `짱`. Raw standards terms — `블록체인`, `DID`, `verifiable presentation` (always wrap in a plain-language explanation). Emoji: restrained by default — at most one in a celebratory moment, never on verification or official surfaces. Exclamation marks: at most one per line.
@@ -428,7 +428,7 @@ Where competitor badge platforms lean self-promotional ("자랑하세요 / showc
 - `이 배지의 진위는 공개 검증 링크로 확인할 수 있습니다.` — verification, formal `~합니다`.
 - `배지를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.` — error, blameless and warm.
 - `새 배지가 도착했어요. 성장 기록에 한 걸음이 더해졌습니다.` — push notification.
-- `교원·학생·교직원의 성장을 한곳에 모으고, 서울시교육청이 공식 인증합니다.` — landing line.
+- `교원·학생·직원의 성장을 한곳에 모으고, 서울시교육청이 공식 인증합니다.` — landing line.
 
 ## 11. Principles
 
