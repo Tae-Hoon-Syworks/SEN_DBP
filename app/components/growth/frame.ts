@@ -23,3 +23,14 @@ export function toCells(earnedLevels: number[]): CellVariant[][] {
     GROWTH_LEVELS.map((_, level) => (level < earned ? "earned" : "locked")),
   );
 }
+
+// 청 전체 집계(S013) — 도달 인원 비율(0~1)을 브랜드 농도 램프로. 개인 지도와 같은 시각 언어의 집계.
+export const DENSITY_RAMP = ["#eef2fb", "#c7d7f5", "#8fb0ea", "#4f7fd6", "#175cd3"];
+
+export function densityIndex(value: number): number {
+  if (value >= 0.8) return 4;
+  if (value >= 0.6) return 3;
+  if (value >= 0.4) return 2;
+  if (value >= 0.2) return 1;
+  return 0;
+}

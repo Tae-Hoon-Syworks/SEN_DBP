@@ -1,9 +1,15 @@
 import { Check, Sparkles } from "lucide-react";
-import { GROWTH_AREAS, GROWTH_LEVELS, type CellVariant } from "./frame";
+import {
+  DENSITY_RAMP,
+  densityIndex,
+  GROWTH_AREAS,
+  GROWTH_LEVELS,
+  type CellVariant,
+} from "./frame";
 
 const gridCols = "grid grid-cols-[104px_repeat(4,1fr)] gap-2";
 
-function Cell({
+function VariantCell({
   variant,
   label,
   onClick,
@@ -38,26 +44,40 @@ function Cell({
     );
   }
   return (
-    <div
-      aria-label={label}
-      className={`flex h-9 items-center justify-center rounded-sm border ${styles}`}
-    >
+    <div aria-label={label} className={`flex h-9 items-center justify-center rounded-sm border ${styles}`}>
       {icon}
     </div>
   );
 }
 
+function DensityCell({ value, label }: { value: number; label: string }) {
+  const idx = densityIndex(value);
+  return (
+    <div
+      aria-label={`${label} 도달 ${Math.round(value * 100)}%`}
+      className="flex h-9 items-center justify-center rounded-sm border border-border-subtle text-[10px] tabular-nums"
+      style={{ backgroundColor: DENSITY_RAMP[idx], color: idx >= 3 ? "#ffffff" : "#333333" }}
+    >
+      {Math.round(value * 100)}
+    </div>
+  );
+}
+
 /**
- * 성장 지도 그리드. cells[area][level] = earned | locked | target.
- * areas로 표시할 영역 인덱스를 좁힐 수 있다(검색·필터). onCellClick은 잠금이 아닌 칸에만 붙는다.
+ * 성장 지도 그리드. 두 모드:
+ * - cells(변형): earned | locked | target — 개인 지도(S002·S004)
+ * - density(집계): 0~1 도달 비율을 농도로 — 청 전체 지도(S013)
+ * areas로 표시할 영역 인덱스를 좁힐 수 있다.
  */
 export function GrowthMap({
   cells,
+  density,
   areas,
   onCellClick,
   legend = true,
 }: {
-  cells: CellVariant[][];
+  cells?: CellVariant[][];
+  density?: number[][];
   areas?: number[];
   onCellClick?: (area: number, level: number) => void;
   legend?: boolean;
@@ -79,30 +99,26 @@ export function GrowthMap({
           <div className="space-y-2">
             {rows.map((ai) => (
               <div key={ai} className={`${gridCols} items-center`}>
-                <div className="truncate pr-1 text-[13px] text-foreground">
-                  {GROWTH_AREAS[ai]}
-                </div>
+                <div className="truncate pr-1 text-[13px] text-foreground">{GROWTH_AREAS[ai]}</div>
                 {GROWTH_LEVELS.map((_, li) => {
-                  const variant = cells[ai][li];
+                  const label = `${GROWTH_AREAS[ai]} ${GROWTH_LEVELS[li]}`;
+                  if (density) {
+                    return <DensityCell key={li} value={density[ai][li]} label={label} />;
+                  }
+                  const variant = cells![ai][li];
                   return (
-                    <Cell
+                    <VariantCell
                       key={li}
                       variant={variant}
-                      label={`${GROWTH_AREAS[ai]} ${GROWTH_LEVELS[li]}`}
-                      onClick={
-                        onCellClick && variant !== "locked"
-                          ? () => onCellClick(ai, li)
-                          : undefined
-                      }
+                      label={label}
+                      onClick={onCellClick && variant !== "locked" ? () => onCellClick(ai, li) : undefined}
                     />
                   );
                 })}
               </div>
             ))}
             {rows.length === 0 && (
-              <p className="py-6 text-center text-[13px] text-muted">
-                일치하는 영역이 없어요.
-              </p>
+              <p className="py-6 text-center text-[13px] text-muted">일치하는 영역이 없어요.</p>
             )}
           </div>
         </div>
