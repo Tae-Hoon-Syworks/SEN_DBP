@@ -1,12 +1,10 @@
-import { ComingSoon } from "../../components/ComingSoon";
+import { Drilldown } from "./Drilldown";
 
-// S012 정책 대시보드 — 참여율·발급 드릴다운 (정책 여정 ②). 목업 예정.
+/**
+ * Screen S012 — 정책 대시보드 · 참여율·발급 드릴다운 (정책 여정 ②)
+ * 자치구 × 대상 유형 교차와 연수과정별 참여율로 파고들어 미참여·정체 세그먼트를 도출한다.
+ * 개인 명단 상세는 권한 게이트로 보호한다(집계만 제공).
+ */
 export default function DrilldownPage() {
-  return (
-    <ComingSoon
-      screenId="S012 · 정책 여정"
-      title="정책 대시보드 — 참여율·발급 드릴다운"
-      description="자치구 × 대상 유형 교차 분석으로 정체 세그먼트를 도출하는 화면이에요. 곧 준비됩니다."
-    />
-  );
+  return <Drilldown />;
 }
