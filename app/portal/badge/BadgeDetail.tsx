@@ -15,6 +15,8 @@ import {
   ShieldAlert,
   ShieldCheck,
 } from "lucide-react";
+import { PortalNav } from "../PortalNav";
+import { LearningPath } from "../LearningPath";
 import { badgeDetail as b } from "./data";
 
 type View = "verified" | "expired" | "loading" | "error";
@@ -52,14 +54,16 @@ export function BadgeDetail() {
 
   return (
     <div className="flex flex-1 flex-col">
-      <header className="border-b border-border-subtle bg-canvas">
-        <div className="mx-auto flex h-14 w-full max-w-[1080px] items-center justify-between px-5 md:px-6">
+      <PortalNav />
+
+      <main className="mx-auto w-full max-w-[1080px] px-5 pb-16 md:px-6">
+        <div className="mt-6 flex items-center justify-between gap-3">
           <Link
             href="/portal"
             className="inline-flex items-center gap-1 rounded-sm text-[14px] text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             <ChevronLeft size={16} strokeWidth={2} />
-            뒤로
+            홈 · 내 배지
           </Link>
           <Link
             href="/portal/portfolio"
@@ -69,10 +73,8 @@ export function BadgeDetail() {
             공유
           </Link>
         </div>
-      </header>
 
-      <main className="mx-auto w-full max-w-[1080px] px-5 pb-16 md:px-6">
-        <div className="mt-6 flex items-center gap-3 border-b border-border-subtle pb-3">
+        <div className="mt-4 flex items-center gap-3 border-b border-border-subtle pb-3">
           <span className="text-[13px] text-caption">상태 미리보기</span>
           <div className="flex flex-wrap gap-1">
             {views.map((v) => (
@@ -191,6 +193,29 @@ export function BadgeDetail() {
                 </Row>
                 <Row label="취득조건">{b.criteria}</Row>
               </dl>
+
+              {/* 얻게 되는 역량 (Coursera 'Skills you'll gain') */}
+              <section className="mt-6">
+                <h2 className="text-[15px] font-bold text-foreground">얻게 되는 역량</h2>
+                <ul className="mt-2.5 flex flex-wrap gap-1.5">
+                  {b.skills.map((s) => (
+                    <li
+                      key={s}
+                      className="rounded-full bg-surface px-2.5 py-1 text-[13px] text-foreground"
+                    >
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              {/* 이 배지로 이어지는 다음 단계 (Coursera 학습 경로 캐러셀) */}
+              <section className="mt-6">
+                <h2 className="text-[15px] font-bold text-foreground">이 배지로 이어지는 다음 단계</h2>
+                <div className="mt-3">
+                  <LearningPath steps={b.nextPath} />
+                </div>
+              </section>
 
               <div className="mt-8 border-t border-border-subtle pt-6">
                 <Link

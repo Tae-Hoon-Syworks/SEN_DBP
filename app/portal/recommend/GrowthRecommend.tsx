@@ -2,10 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Award, Check, ChevronLeft, ChevronRight, GraduationCap, Sparkles } from "lucide-react";
+import { Check, ChevronRight, Pencil, Sparkles } from "lucide-react";
 import { toCells, type CellVariant } from "../../components/growth/frame";
 import { GrowthMap, GrowthMapSkeleton } from "../../components/growth/GrowthMap";
 import { PERSONAS } from "../personas";
+import { PortalNav } from "../PortalNav";
+import { RecommendationCard } from "../RecommendationCard";
 import { diagnosis, recommendations, targets } from "./data";
 
 type View = "default" | "loading" | "error";
@@ -37,28 +39,11 @@ function StageDots({ stage }: { stage: number }) {
 
 export function GrowthRecommend() {
   const [view, setView] = useState<View>("default");
-  const [applied, setApplied] = useState<Set<string>>(new Set());
   const cells = buildCells();
-
-  const apply = (id: string) => setApplied((prev) => new Set(prev).add(id));
 
   return (
     <div className="flex flex-1 flex-col">
-      <header className="border-b border-border-subtle bg-canvas">
-        <div className="mx-auto flex h-14 w-full max-w-[1080px] items-center gap-3 px-5 md:px-6">
-          <Link
-            href="/portal"
-            className="inline-flex items-center gap-1 rounded-sm text-[14px] text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-          >
-            <ChevronLeft size={16} strokeWidth={2} />
-            홈
-          </Link>
-          <span className="flex items-center gap-1.5 text-[16px] font-medium text-foreground">
-            <Sparkles size={16} strokeWidth={2} className="text-brand" aria-hidden />
-            AI 성장 추천
-          </span>
-        </div>
-      </header>
+      <PortalNav />
 
       <main className="mx-auto w-full max-w-[1080px] px-5 pb-16 md:px-6">
         <div className="mt-6 flex items-center gap-3 border-b border-border-subtle pb-3">
@@ -93,106 +78,89 @@ export function GrowthRecommend() {
           </div>
         ) : (
           <>
+            {/* 목표 지향 히어로 (Coursera 'Master X to succeed as Y · Edit goal' 레이아웃 차용) */}
             <section className="pt-8">
               <p className="flex items-center gap-2 text-[15px] text-muted">
+                <Sparkles size={16} strokeWidth={2} className="text-brand" aria-hidden />
                 {teacher.name}의 현재 단계
                 <span className="font-medium text-foreground">{diagnosis.stageLabel}</span>
                 <StageDots stage={diagnosis.stage} />
               </p>
-              <h1 className="mt-2 text-[23px] font-bold leading-[1.4] text-foreground">
-                {view === "loading" ? "성장 단계를 진단하고 있어요…" : diagnosis.line}
+              <h1 className="mt-3 text-[23px] font-bold leading-[1.4] text-foreground md:text-[27px]">
+                {view === "loading" ? (
+                  "성장 단계를 진단하고 있어요…"
+                ) : (
+                  <>
+                    <span className="text-brand">{diagnosis.goalArea}</span> 역량을 키워{" "}
+                    <span className="underline decoration-hairline decoration-2 underline-offset-4">
+                      ‘{diagnosis.goalStage}’ 단계
+                    </span>
+                    에 도달하기
+                    <Link
+                      href="/portal"
+                      className="ml-2 inline-flex items-center gap-1 align-middle text-[15px] font-medium text-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                    >
+                      <Pencil size={14} strokeWidth={2} aria-hidden />
+                      목표 수정
+                    </Link>
+                  </>
+                )}
               </h1>
+              {view !== "loading" && (
+                <p className="mt-2 text-[15px] text-muted">{diagnosis.line}</p>
+              )}
             </section>
 
-            <div className="mt-6 grid gap-8 lg:grid-cols-2">
-              <section>
-                <h2 className="text-[18px] font-bold text-foreground">성장 지도</h2>
-                <p className="mt-1 text-[14px] text-muted">✦ 표시가 지금 채우면 좋은 다음 목표예요.</p>
-                <div className="mt-4">
-                  {view === "loading" ? (
-                    <GrowthMapSkeleton />
-                  ) : (
-                    <GrowthMap cells={cells} legend={false} />
-                  )}
-                </div>
-                {view !== "loading" && (
-                  <div className="mt-4 flex flex-wrap items-center gap-4 text-[13px] text-muted">
-                    <span className="flex items-center gap-1.5">
-                      <span className="flex h-4 w-4 items-center justify-center rounded-sm bg-brand text-on-brand">
-                        <Check size={11} strokeWidth={3} />
-                      </span>
-                      획득
-                    </span>
-                    <span className="flex items-center gap-1.5">
-                      <span className="flex h-4 w-4 items-center justify-center rounded-sm border-2 border-dashed border-brand text-brand">
-                        <Sparkles size={10} strokeWidth={2} />
-                      </span>
-                      다음 목표
-                    </span>
-                    <span className="flex items-center gap-1.5">
-                      <span className="h-4 w-4 rounded-sm border border-border-subtle bg-surface" />
-                      미획득
-                    </span>
-                  </div>
+            {/* 성장 지도 */}
+            <section className="mt-8">
+              <h2 className="text-[18px] font-bold text-foreground">성장 지도</h2>
+              <p className="mt-1 text-[14px] text-muted">✦ 표시가 지금 채우면 좋은 다음 목표예요.</p>
+              <div className="mt-4">
+                {view === "loading" ? (
+                  <GrowthMapSkeleton />
+                ) : (
+                  <GrowthMap cells={cells} legend={false} />
                 )}
-              </section>
-
-              <section>
-                <h2 className="text-[18px] font-bold text-foreground">다음 배지 추천</h2>
-                <div className="mt-4 space-y-3">
-                  {view === "loading"
-                    ? Array.from({ length: 2 }).map((_, i) => (
-                        <div key={i} className="h-32 rounded-lg border border-border-subtle bg-surface" aria-hidden />
-                      ))
-                    : recommendations.map((r) => {
-                        const done = applied.has(r.id);
-                        return (
-                          <div key={r.id} className="rounded-lg border border-border-subtle p-4">
-                            <div className="flex gap-3">
-                              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-brand text-on-brand" aria-hidden>
-                                <Award size={22} strokeWidth={1.75} />
-                              </span>
-                              <div className="min-w-0">
-                                <h3 className="text-[16px] font-bold text-foreground">{r.badge}</h3>
-                                <p className="mt-0.5 text-[14px] leading-relaxed text-muted">
-                                  <span className="text-foreground">왜?</span> {r.reason}
-                                </p>
-                              </div>
-                            </div>
-                            <div className="mt-3 flex items-center justify-between gap-3 border-t border-border-subtle pt-3">
-                              <span className="flex min-w-0 items-center gap-1.5 text-[14px] text-muted">
-                                <GraduationCap size={15} strokeWidth={2} className="shrink-0" aria-hidden />
-                                <span className="truncate">{r.course}</span>
-                              </span>
-                              <button
-                                type="button"
-                                onClick={() => apply(r.id)}
-                                disabled={done}
-                                className={`inline-flex h-9 shrink-0 items-center gap-1 rounded-sm px-4 text-[15px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
-                                  done
-                                    ? "bg-surface text-muted"
-                                    : "border border-hairline bg-canvas text-foreground hover:bg-surface"
-                                }`}
-                              >
-                                {done ? (
-                                  <>
-                                    <Check size={15} strokeWidth={2.5} />
-                                    신청됨
-                                  </>
-                                ) : (
-                                  "신청"
-                                )}
-                              </button>
-                            </div>
-                          </div>
-                        );
-                      })}
+              </div>
+              {view !== "loading" && (
+                <div className="mt-4 flex flex-wrap items-center gap-4 text-[13px] text-muted">
+                  <span className="flex items-center gap-1.5">
+                    <span className="flex h-4 w-4 items-center justify-center rounded-sm bg-brand text-on-brand">
+                      <Check size={11} strokeWidth={3} />
+                    </span>
+                    획득
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <span className="flex h-4 w-4 items-center justify-center rounded-sm border-2 border-dashed border-brand text-brand">
+                      <Sparkles size={10} strokeWidth={2} />
+                    </span>
+                    다음 목표
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <span className="h-4 w-4 rounded-sm border border-border-subtle bg-surface" />
+                    미획득
+                  </span>
                 </div>
-                <p className="mt-3 text-[13px] text-caption">
-                  추천은 이수 이력을 바탕으로 한 참고 정보예요. 연수 신청은 연수 시스템으로 연결됩니다.
-                </p>
-              </section>
-            </div>
+              )}
+            </section>
+
+            {/* 다음 배지 추천 — Coursera 추천 카드 + 학습 경로 캐러셀 */}
+            <section className="mt-10">
+              <h2 className="text-[18px] font-bold text-foreground">다음 배지 추천</h2>
+              <p className="mt-1 text-[14px] text-muted">
+                이수 이력을 바탕으로 이어가면 좋은 연수 경로예요.
+              </p>
+              <div className="mt-4 space-y-4">
+                {view === "loading"
+                  ? Array.from({ length: 2 }).map((_, i) => (
+                      <div key={i} className="h-52 rounded-lg border border-border-subtle bg-surface" aria-hidden />
+                    ))
+                  : recommendations.map((r) => <RecommendationCard key={r.id} rec={r} />)}
+              </div>
+              <p className="mt-3 text-[13px] text-caption">
+                추천은 이수 이력을 바탕으로 한 참고 정보예요. 연수 신청은 연수 시스템으로 연결됩니다.
+              </p>
+            </section>
 
             <div className="mt-8 border-t border-border-subtle pt-6">
               <Link

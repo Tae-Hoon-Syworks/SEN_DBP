@@ -16,4 +16,12 @@ export const badgeDetail = {
     { id: "e1", name: "이수증.pdf" },
     { id: "e2", name: "수업적용_보고서.pdf" },
   ],
+  /** 얻게 되는 역량(Coursera 'Skills you'll gain' 레이아웃 차용) */
+  skills: ["디지털 수업 설계", "학습 콘텐츠 제작", "에듀테크 도구 활용", "AI 보조 수업"],
+  /** 이 배지로 이어지는 다음 단계(Coursera 학습 경로 캐러셀) */
+  nextPath: [
+    { label: "디지털 교수학습", kind: "done" as const },
+    { label: "AI 기반 평가 실습", kind: "current" as const },
+    { label: "데이터 기반 피드백", kind: "next" as const },
+  ],
 };

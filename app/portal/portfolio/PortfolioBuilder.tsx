@@ -17,6 +17,7 @@ import {
   DEFAULT_TITLE,
   SHARE_URL,
 } from "./data";
+import { PortalNav } from "../PortalNav";
 
 type Status = "form" | "loading" | "done" | "error";
 
@@ -63,21 +64,22 @@ export function PortfolioBuilder() {
 
   return (
     <div className="flex flex-1 flex-col">
-      <header className="border-b border-border-subtle bg-canvas">
-        <div className="mx-auto flex h-14 w-full max-w-[1080px] items-center gap-3 px-5 md:px-6">
+      <PortalNav />
+
+      <main className="mx-auto w-full max-w-[1080px] px-5 pb-16 md:px-6">
+        <div className="mt-6 flex items-center gap-3">
           <Link
             href="/portal"
             className="inline-flex items-center gap-1 rounded-sm text-[14px] text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             <ChevronLeft size={16} strokeWidth={2} />
-            뒤로
+            홈
           </Link>
-          <span className="text-[16px] font-medium text-foreground">포트폴리오 만들기</span>
+          <span className="text-[14px] text-caption">·</span>
+          <span className="text-[14px] font-medium text-foreground">포트폴리오 만들기</span>
         </div>
-      </header>
 
-      <main className="mx-auto w-full max-w-[1080px] px-5 pb-16 md:px-6">
-        <div className="mt-6 flex items-center gap-3 border-b border-border-subtle pb-3">
+        <div className="mt-4 flex items-center gap-3 border-b border-border-subtle pb-3">
           <span className="text-[13px] text-caption">상태 미리보기</span>
           <div className="flex flex-wrap gap-1">
             {previewStates.map((s) => (
