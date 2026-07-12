@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { Agentation } from "./agentation";
 
 export const metadata: Metadata = {
   title: "SEN배지 — 서울시교육청 공식 디지털 배지",
@@ -16,6 +17,7 @@ export default function RootLayout({
     <html lang="ko" className="h-full antialiased">
       <body className="flex min-h-full flex-col bg-canvas text-foreground">
         {children}
+        <Agentation />
       </body>
     </html>
   );
