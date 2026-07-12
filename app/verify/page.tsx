@@ -10,7 +10,7 @@ import { Verification } from "./Verification";
 export default function VerifyPage() {
   return (
     <div className="flex flex-1 flex-col bg-surface-dim">
-      <header className="border-b border-border-subtle bg-canvas">
+      <header className="sticky top-0 z-20 border-b border-border-subtle bg-canvas">
         <div className="mx-auto flex h-14 w-full max-w-[600px] items-center justify-between px-5">
           <div className="flex items-center gap-2">
             <Link

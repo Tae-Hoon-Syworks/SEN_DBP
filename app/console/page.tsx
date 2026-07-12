@@ -1,4 +1,4 @@
-import { ConsoleHeader } from "./ConsoleHeader";
+import { ConsoleNav } from "./ConsoleNav";
 import { IssuingConsole } from "./IssuingConsole";
 
 /**
@@ -8,7 +8,7 @@ import { IssuingConsole } from "./IssuingConsole";
 export default function ConsolePage() {
   return (
     <div className="flex flex-1 flex-col">
-      <ConsoleHeader />
+      <ConsoleNav />
       <IssuingConsole />
     </div>
   );

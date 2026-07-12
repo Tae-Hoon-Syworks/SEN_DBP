@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowUp, ChevronRight, Download } from "lucide-react";
 import { kpis, trend } from "./data";
+import { PolicyNav } from "./PolicyNav";
 import { TrendChart } from "./charts/TrendChart";
 import { AreaBars } from "./charts/AreaBars";
 import { DistrictHeatmap } from "./charts/DistrictHeatmap";
@@ -42,46 +42,41 @@ export function PolicyOverview() {
 
   return (
     <div className="flex flex-1 flex-col">
-      <header className="border-b border-border-subtle bg-canvas">
-        <div className="mx-auto flex h-16 w-full max-w-[1080px] flex-wrap items-center gap-3 px-5 md:px-6">
-          <Link
-            href="/"
-            className="rounded-sm text-[19px] font-bold tracking-tight text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      <PolicyNav
+        right={
+          <button
+            type="button"
+            onClick={exportReport}
+            className="inline-flex h-9 items-center gap-1.5 rounded-sm border border-hairline bg-canvas px-3 text-[14px] font-medium text-foreground transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
-            SEN배지
-          </Link>
-          <span className="text-[14px] text-muted">정책</span>
-          <div className="ml-auto flex flex-wrap items-center gap-2">
-            <select aria-label="유형" defaultValue="교원" className={filterCls}>
-              <option>전체</option>
-              <option>교원</option>
-              <option>학생</option>
-              <option>직원</option>
-            </select>
-            <select aria-label="자치구" defaultValue="전체 자치구" className={filterCls}>
-              <option>전체 자치구</option>
-              <option>강남</option>
-              <option>도봉</option>
-            </select>
-            <select aria-label="연도" defaultValue="2026" className={filterCls}>
-              <option>2026</option>
-              <option>2025</option>
-              <option>2024</option>
-            </select>
-            <button
-              type="button"
-              onClick={exportReport}
-              className="inline-flex h-9 items-center gap-1.5 rounded-sm border border-hairline bg-canvas px-3 text-[14px] font-medium text-foreground transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-            >
-              <Download size={15} strokeWidth={2} />
-              {exported ? "내보내기 요청됨" : "내보내기"}
-            </button>
-          </div>
-        </div>
-      </header>
+            <Download size={15} strokeWidth={2} />
+            {exported ? "내보내기 요청됨" : "내보내기"}
+          </button>
+        }
+      />
 
       <main className="mx-auto w-full max-w-[1080px] px-5 pb-16 md:px-6">
-        <div className="mt-6 flex items-center gap-3 border-b border-border-subtle pb-3">
+        {/* 필터 툴바 — 상단 내비에서 본문으로 이동(모바일 줄바꿈 대응) */}
+        <div className="mt-6 flex flex-wrap items-center gap-2">
+          <select aria-label="유형" defaultValue="교원" className={filterCls}>
+            <option>전체</option>
+            <option>교원</option>
+            <option>학생</option>
+            <option>직원</option>
+          </select>
+          <select aria-label="자치구" defaultValue="전체 자치구" className={filterCls}>
+            <option>전체 자치구</option>
+            <option>강남</option>
+            <option>도봉</option>
+          </select>
+          <select aria-label="연도" defaultValue="2026" className={filterCls}>
+            <option>2026</option>
+            <option>2025</option>
+            <option>2024</option>
+          </select>
+        </div>
+
+        <div className="mt-4 flex items-center gap-3 border-b border-border-subtle pb-3">
           <span className="text-[13px] text-caption">상태 미리보기</span>
           <div className="flex flex-wrap gap-1">
             {views.map((v) => (

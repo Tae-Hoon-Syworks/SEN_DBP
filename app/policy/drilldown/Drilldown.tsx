@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ChevronLeft, ChevronRight, Lightbulb, Lock } from "lucide-react";
+import { ChevronRight, Lightbulb, Lock } from "lucide-react";
 import { AVG_RATE, courses, districtInfo, LOW_THRESHOLD } from "./data";
+import { PolicyNav } from "../PolicyNav";
 import { CrossTable } from "./CrossTable";
 
 type View = "default" | "loading" | "error";
@@ -25,24 +25,13 @@ export function Drilldown() {
 
   return (
     <div className="flex flex-1 flex-col">
-      <header className="border-b border-border-subtle bg-canvas">
-        <div className="mx-auto flex h-16 w-full max-w-[1080px] flex-wrap items-center gap-3 px-5 md:px-6">
-          <Link
-            href="/policy"
-            className="inline-flex items-center gap-1 rounded-sm text-[14px] text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-          >
-            <ChevronLeft size={16} strokeWidth={2} />
-            개요
-          </Link>
-          <span className="text-[16px] font-medium text-foreground">
-            {district}구 · 참여율 {rate}%
-            <span className="ml-1.5 text-[14px] font-normal text-muted">(청 평균 {AVG_RATE}%)</span>
-          </span>
+      <PolicyNav
+        right={
           <select
             aria-label="기준 자치구 변경"
             value={district}
             onChange={(e) => setDistrict(e.target.value)}
-            className="ml-auto h-9 rounded-sm border border-hairline bg-canvas px-3 text-[14px] text-foreground outline-none transition-colors focus:border-brand focus:ring-2 focus:ring-brand"
+            className="h-9 rounded-sm border border-hairline bg-canvas px-3 text-[14px] text-foreground outline-none transition-colors focus:border-brand focus:ring-2 focus:ring-brand"
           >
             {Object.keys(districtInfo).map((d) => (
               <option key={d} value={d}>
@@ -50,11 +39,15 @@ export function Drilldown() {
               </option>
             ))}
           </select>
-        </div>
-      </header>
+        }
+      />
 
       <main className="mx-auto w-full max-w-[1080px] px-5 pb-16 md:px-6">
-        <div className="mt-6 flex items-center gap-3 border-b border-border-subtle pb-3">
+        <h1 className="pt-6 text-[19px] font-bold leading-[1.4] text-foreground">
+          {district}구 · 참여율 {rate}%
+          <span className="ml-1.5 text-[14px] font-normal text-muted">(청 평균 {AVG_RATE}%)</span>
+        </h1>
+        <div className="mt-4 flex items-center gap-3 border-b border-border-subtle pb-3">
           <span className="text-[13px] text-caption">상태 미리보기</span>
           <div className="flex flex-wrap gap-1">
             {views.map((v) => (

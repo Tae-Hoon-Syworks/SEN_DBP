@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ChevronLeft, Download, RotateCcw } from "lucide-react";
+import { Download, RotateCcw } from "lucide-react";
+import { PolicyNav } from "../PolicyNav";
 import { actions, forecasts } from "./data";
 
 type View = "default" | "loading" | "error";
@@ -66,30 +67,23 @@ export function ForecastView() {
 
   return (
     <div className="flex flex-1 flex-col">
-      <header className="border-b border-border-subtle bg-canvas">
-        <div className="mx-auto flex h-16 w-full max-w-[1080px] flex-wrap items-center gap-3 px-5 md:px-6">
-          <Link
-            href="/policy/growth"
-            className="inline-flex items-center gap-1 rounded-sm text-[14px] text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-          >
-            <ChevronLeft size={16} strokeWidth={2} />
-            성장 분석
-          </Link>
-          <span className="text-[16px] font-medium text-foreground">연수 수요 예측 &amp; 액션</span>
+      <PolicyNav
+        right={
           <select
             aria-label="기간 변경"
             defaultValue="다음 학기"
-            className="ml-auto h-9 rounded-sm border border-hairline bg-canvas px-3 text-[14px] text-foreground outline-none transition-colors focus:border-brand focus:ring-2 focus:ring-brand"
+            className="h-9 rounded-sm border border-hairline bg-canvas px-3 text-[14px] text-foreground outline-none transition-colors focus:border-brand focus:ring-2 focus:ring-brand"
           >
             <option>다음 학기</option>
             <option>이번 학기</option>
             <option>다음 연도</option>
           </select>
-        </div>
-      </header>
+        }
+      />
 
       <main className="mx-auto w-full max-w-[1080px] px-5 pb-16 md:px-6">
-        <div className="mt-6 flex items-center gap-3 border-b border-border-subtle pb-3">
+        <h1 className="pt-6 text-[19px] font-bold leading-[1.4] text-foreground">연수 수요 예측 &amp; 액션</h1>
+        <div className="mt-4 flex items-center gap-3 border-b border-border-subtle pb-3">
           <span className="text-[13px] text-caption">상태 미리보기</span>
           <div className="flex flex-wrap gap-1">
             {views.map((v) => (
