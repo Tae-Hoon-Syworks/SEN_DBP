@@ -69,7 +69,7 @@ export function Verification() {
   return (
     <main className="mx-auto w-full max-w-[600px] px-5 py-8">
       <div className="mb-6 flex flex-wrap items-center gap-3 rounded-md border border-border-subtle bg-canvas px-4 py-3">
-        <span className="text-[12px] text-caption">상태 미리보기</span>
+        <span className="text-[13px] text-caption">상태 미리보기</span>
         <div className="flex flex-wrap gap-1">
           {previewStates.map((p) => (
             <button
@@ -77,7 +77,7 @@ export function Verification() {
               type="button"
               onClick={() => setState(p.id)}
               aria-pressed={state === p.id}
-              className={`h-7 rounded-full px-3 text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+              className={`h-7 rounded-full px-3 text-[14px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
                 state === p.id
                   ? "bg-foreground text-canvas"
                   : "bg-surface text-foreground hover:bg-hairline"
@@ -93,7 +93,7 @@ export function Verification() {
         {state === "loading" ? (
           <div className="flex flex-col items-center py-10 text-center">
             <Loader2 size={28} strokeWidth={2} className="animate-spin text-muted" aria-hidden />
-            <p className="mt-3 text-[14px] text-muted">배지를 검증하고 있어요…</p>
+            <p className="mt-3 text-[15px] text-muted">배지를 검증하고 있어요…</p>
           </div>
         ) : (
           <>
@@ -101,12 +101,12 @@ export function Verification() {
               {Icon && (
                 <Icon size={40} strokeWidth={2} className={toneText[s!.tone]} />
               )}
-              <h2 className={`mt-3 text-[19px] font-bold leading-[1.4] ${toneText[s!.tone]}`}>
+              <h2 className={`mt-3 text-[20px] font-bold leading-[1.4] ${toneText[s!.tone]}`}>
                 {s!.title}
               </h2>
-              <p className="mt-1.5 text-[14px] leading-relaxed text-foreground">{s!.sub}</p>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-foreground">{s!.sub}</p>
               {showRecord && (
-                <p className="mt-2 text-[12px] text-caption">표준 · {verifyBadge.standard}</p>
+                <p className="mt-2 text-[13px] text-caption">표준 · {verifyBadge.standard}</p>
               )}
             </div>
 
@@ -119,7 +119,7 @@ export function Verification() {
         )}
       </div>
 
-      <p className="mt-4 text-center text-[12px] leading-relaxed text-caption">
+      <p className="mt-4 text-center text-[13px] leading-relaxed text-caption">
         검증 시각 {verifyBadge.verifiedAt} · 서울특별시교육청 검증
         <br />
         sen-badge.kr/verify/{verifyBadge.verifyId}

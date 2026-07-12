@@ -8,7 +8,7 @@ import { WIZARD_STEPS, WIZARD_TOTAL } from "./wizard-steps";
 export function WizardSteps({ current }: { current: number }) {
   return (
     <div>
-      <p className="text-[13px] md:hidden">
+      <p className="text-[14px] md:hidden">
         <span className="font-bold text-brand">STEP {current}</span>
         <span className="text-caption"> / {WIZARD_TOTAL}</span>
         <span className="ml-2 font-medium text-foreground">
@@ -25,7 +25,7 @@ export function WizardSteps({ current }: { current: number }) {
           return (
             <li key={label} className="flex items-center gap-2">
               <span
-                className={`flex h-7 w-7 items-center justify-center rounded-full text-[13px] font-bold ${
+                className={`flex h-7 w-7 items-center justify-center rounded-full text-[14px] font-bold ${
                   isActive
                     ? "bg-brand text-on-brand"
                     : "bg-surface text-caption"
@@ -34,7 +34,7 @@ export function WizardSteps({ current }: { current: number }) {
                 {isDone ? <Check size={15} strokeWidth={2.5} /> : step}
               </span>
               <span
-                className={`text-[13px] ${
+                className={`text-[14px] ${
                   isCurrent
                     ? "font-medium text-foreground"
                     : "text-caption"

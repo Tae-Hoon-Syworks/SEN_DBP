@@ -23,18 +23,18 @@ export function ComingSoon({
         <span className="flex h-12 w-12 items-center justify-center rounded-md bg-surface text-caption">
           <Hammer size={24} strokeWidth={1.75} />
         </span>
-        <p className="mt-5 text-[12px] font-medium tracking-wide text-caption">
+        <p className="mt-5 text-[13px] font-medium tracking-wide text-caption">
           {screenId}
         </p>
-        <h1 className="mt-1.5 text-[22px] font-bold leading-[1.36] text-foreground">
+        <h1 className="mt-1.5 text-[23px] font-bold leading-[1.36] text-foreground">
           {title}
         </h1>
-        <p className="mt-2 max-w-[28rem] text-[14px] leading-relaxed text-muted">
+        <p className="mt-2 max-w-[28rem] text-[15px] leading-relaxed text-muted">
           {description}
         </p>
         <Link
           href="/"
-          className="mt-7 inline-flex items-center gap-1 rounded-sm text-[14px] font-medium text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          className="mt-7 inline-flex items-center gap-1 rounded-sm text-[15px] font-medium text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
           <ChevronLeft size={16} strokeWidth={2} />
           데모 홈으로 돌아가기

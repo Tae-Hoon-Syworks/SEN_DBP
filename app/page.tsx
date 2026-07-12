@@ -57,13 +57,13 @@ function RoleCard({ role }: { role: Role }) {
       <span className="flex h-12 w-12 items-center justify-center rounded-md bg-surface text-foreground">
         <Icon size={24} strokeWidth={1.75} />
       </span>
-      <h3 className="mt-5 text-[17px] font-bold leading-[1.41] text-foreground">
+      <h3 className="mt-5 text-[18px] font-bold leading-[1.41] text-foreground">
         {role.title}
       </h3>
-      <p className="mt-1.5 flex-1 text-[14px] leading-[1.55] text-muted">
+      <p className="mt-1.5 flex-1 text-[15px] leading-[1.55] text-muted">
         {role.description}
       </p>
-      <span className="mt-6 inline-flex items-center gap-1 text-[14px] font-medium text-brand">
+      <span className="mt-6 inline-flex items-center gap-1 text-[15px] font-medium text-brand">
         살펴보기
         <ChevronRight
           size={16}
@@ -81,14 +81,14 @@ export default function Home() {
       <SiteHeader />
       <main className="mx-auto w-full max-w-[1080px] px-5 md:px-6">
         <section className="pt-16 pb-10 md:pt-24 md:pb-14">
-          <h1 className="max-w-[38rem] text-[26px] font-bold leading-[1.38] tracking-[-0.4px] text-foreground md:text-[32px]">
+          <h1 className="max-w-[38rem] text-[27px] font-bold leading-[1.38] tracking-[-0.4px] text-foreground md:text-[33px]">
             교원·학생·직원의 성장을 한곳에 모으고,
             <br className="hidden sm:block" /> 서울시교육청이 공식 인증합니다.
           </h1>
         </section>
 
         <section>
-          <h2 className="text-[15px] font-medium text-muted">
+          <h2 className="text-[16px] font-medium text-muted">
             어떤 시점으로 살펴볼까요?
           </h2>
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -106,7 +106,7 @@ export default function Home() {
               className="shrink-0 text-caption"
               aria-hidden
             />
-            <p className="text-[13px] leading-[1.5] text-muted">
+            <p className="text-[14px] leading-[1.5] text-muted">
               데모는{" "}
               <span className="font-medium text-foreground">
                 발급 → 교원 활용 → 정책 환류 → 다시 교원

@@ -8,7 +8,7 @@ export function Wordmark({ href = "/" }: { href?: string }) {
   return (
     <Link
       href={href}
-      className="rounded-sm text-[22px] font-bold leading-none tracking-tight text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      className="rounded-sm text-[23px] font-bold leading-none tracking-tight text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       aria-label="SEN배지 데모 홈"
     >
       SEN배지

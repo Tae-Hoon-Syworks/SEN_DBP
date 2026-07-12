@@ -5,14 +5,14 @@ import type { Batch } from "./data";
 function StatusLabel({ batch }: { batch: Batch }) {
   if (batch.status === "pending") {
     return (
-      <span className="mt-1 inline-flex items-center gap-1.5 text-[13px] text-muted">
+      <span className="mt-1 inline-flex items-center gap-1.5 text-[14px] text-muted">
         <Clock size={14} strokeWidth={2} className="text-warning" aria-hidden />
         승인 대기 {batch.count}건
       </span>
     );
   }
   return (
-    <span className="mt-1 inline-flex items-center gap-1.5 text-[13px] text-muted">
+    <span className="mt-1 inline-flex items-center gap-1.5 text-[14px] text-muted">
       <Check size={14} strokeWidth={2} className="text-brand" aria-hidden />
       발급완료 · {batch.count}건
     </span>
@@ -25,7 +25,7 @@ function BatchAction({ batch }: { batch: Batch }) {
     return (
       <Link
         href="/console/new"
-        className="inline-flex h-9 items-center rounded-sm border border-hairline bg-canvas px-4 text-[14px] font-medium text-foreground transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        className="inline-flex h-9 items-center rounded-sm border border-hairline bg-canvas px-4 text-[15px] font-medium text-foreground transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       >
         이어서
       </Link>
@@ -35,7 +35,7 @@ function BatchAction({ batch }: { batch: Batch }) {
     <span
       aria-disabled="true"
       title="배치 상세는 곧 제공돼요"
-      className="inline-flex h-9 cursor-not-allowed items-center rounded-sm px-4 text-[14px] font-medium text-disabled"
+      className="inline-flex h-9 cursor-not-allowed items-center rounded-sm px-4 text-[15px] font-medium text-disabled"
     >
       보기
     </span>
@@ -46,8 +46,8 @@ export function BatchList({ batches }: { batches: Batch[] }) {
   if (batches.length === 0) {
     return (
       <div className="px-5 py-12 text-center">
-        <p className="text-[14px] text-foreground">진행 중인 발급 배치가 없어요.</p>
-        <p className="mt-1 text-[13px] text-muted">
+        <p className="text-[15px] text-foreground">진행 중인 발급 배치가 없어요.</p>
+        <p className="mt-1 text-[14px] text-muted">
           새 배지를 발급하면 여기에서 진행 상황을 확인할 수 있어요.
         </p>
       </div>
@@ -62,7 +62,7 @@ export function BatchList({ batches }: { batches: Batch[] }) {
           className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="min-w-0">
-            <p className="truncate text-[15px] font-medium text-foreground">
+            <p className="truncate text-[16px] font-medium text-foreground">
               {batch.course}
             </p>
             <StatusLabel batch={batch} />

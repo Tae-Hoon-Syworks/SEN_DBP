@@ -126,18 +126,20 @@ SEN Blue appears on three roles only: (1) the wordmark itself, (2) verification 
 
 | Role | Font | Size | Weight | Line Height | Notes |
 |------|------|------|--------|-------------|-------|
-| Display (landing) | Pretendard | 32px | 700 | 44px | Landing hero, prominent titles |
-| Page Title | Pretendard | 22px | 700 | 30px | Screen and section headers |
-| Card Title | Pretendard | 17px | 700 | 24px | Badge card titles, list headings |
-| Body Large | Pretendard | 17px | 400 | 27.6px | Long-form body, detail descriptions — `letter-spacing: -0.34px` |
-| Body | Pretendard | 14px | 400 | 21px | Standard list rows, metadata-rich text |
-| Body Small | Pretendard | 13px | 400 | 18px | Secondary metadata, attributions |
-| Caption | Pretendard | 12px | 400 | 16px | Issue dates, source bylines, fine print |
-| Emphasis Input | Pretendard | 17–20px | 400 | n/a | The bordered search / lookup input — large, readable, no weight |
+| Display (landing) | Pretendard | 33px | 700 | 45px | Landing hero, prominent titles |
+| Page Title | Pretendard | 23px | 700 | 31px | Screen and section headers |
+| Card Title | Pretendard | 18px | 700 | 25px | Badge card titles, list headings |
+| Body Large | Pretendard | 18px | 400 | 29px | Long-form body, detail descriptions — `letter-spacing: -0.34px` |
+| Body | Pretendard | 15px | 400 | 22.5px | Standard list rows, metadata-rich text |
+| Body Small | Pretendard | 14px | 400 | 19px | Secondary metadata, attributions |
+| Caption | Pretendard | 13px | 400 | 17px | Issue dates, source bylines, fine print |
+| Emphasis Input | Pretendard | 18–21px | 400 | n/a | The bordered search / lookup input — large, readable, no weight |
+
+> 가독성을 위해 전체 타입 스케일을 기존 대비 **+1px** 상향했습니다. 코드의 폰트 크기(`text-[Npx]`)와 일치합니다.
 
 ### Principles
 - **One family, everywhere**: Pretendard carries chrome, body, and titles. A single family keeps the surface calm and coherent — the register is set by weight and size, not by switching typefaces.
-- **Tight letter-spacing on Korean body**: `letter-spacing: -0.34px` on 17px body — Korean glyphs are visually wide, so slight negative tracking improves rhythm and keeps factual metadata dense-but-legible.
+- **Tight letter-spacing on Korean body**: `letter-spacing: -0.34px` on 18px body — Korean glyphs are visually wide, so slight negative tracking improves rhythm and keeps factual metadata dense-but-legible.
 - **Three weights cover 95% of UI**: Regular (400), Medium (500), Bold (700). Light is reserved for very large display only.
 - **Bold the headline, never the chrome**: Titles in 700 to anchor a screen; navigation, tabs, and links stay in 400. The contrast itself is the typographic signal.
 - **Korean punctuation aware**: Use `「 」`, `『 』`, `·` (middle dot for KR enumerated lists such as 발급기관 · 발급일) where appropriate; never substitute Western quotes mechanically.

@@ -11,10 +11,10 @@ export function ConsoleHeader() {
       <div className="mx-auto flex h-16 w-full max-w-[1080px] items-center justify-between px-5 md:px-6">
         <div className="flex items-baseline gap-2">
           <Wordmark />
-          <span className="text-[15px] font-medium text-foreground">콘솔</span>
+          <span className="text-[16px] font-medium text-foreground">콘솔</span>
         </div>
         <div className="flex items-center gap-4">
-          <span className="hidden text-[13px] text-muted sm:inline">
+          <span className="hidden text-[14px] text-muted sm:inline">
             발급 담당자 · 연수기획팀
           </span>
           <button

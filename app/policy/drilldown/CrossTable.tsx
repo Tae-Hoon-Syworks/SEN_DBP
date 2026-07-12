@@ -8,14 +8,14 @@ export function CrossTable() {
   return (
     <div>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[360px] border-collapse text-[14px]">
+        <table className="w-full min-w-[360px] border-collapse text-[15px]">
           <thead>
             <tr>
               <th className="w-20" />
               {crossTypes.map((t, i) => (
                 <th
                   key={t}
-                  className={`px-3 py-2 text-right text-[13px] font-medium ${
+                  className={`px-3 py-2 text-right text-[14px] font-medium ${
                     i === minIdx ? "text-warning" : "text-muted"
                   }`}
                 >
@@ -26,7 +26,7 @@ export function CrossTable() {
           </thead>
           <tbody>
             <tr className="border-t border-border-subtle">
-              <th scope="row" className="py-2.5 text-left text-[13px] font-normal text-muted">
+              <th scope="row" className="py-2.5 text-left text-[14px] font-normal text-muted">
                 참여율
               </th>
               {crossRates.map((r, i) => (
@@ -41,7 +41,7 @@ export function CrossTable() {
               ))}
             </tr>
             <tr className="border-t border-border-subtle">
-              <th scope="row" className="py-2.5 text-left text-[13px] font-normal text-muted">
+              <th scope="row" className="py-2.5 text-left text-[14px] font-normal text-muted">
                 발급수
               </th>
               {crossIssued.map((n, i) => (
@@ -53,7 +53,7 @@ export function CrossTable() {
           </tbody>
         </table>
       </div>
-      <p className="mt-3 flex items-center gap-1.5 text-[13px] text-muted">
+      <p className="mt-3 flex items-center gap-1.5 text-[14px] text-muted">
         <span className="h-2 w-2 rounded-full bg-warning" aria-hidden />
         {crossTypes[minIdx]} 참여가 뚜렷하게 저조해요.
       </p>

@@ -10,7 +10,7 @@ export function SiteHeader() {
     <header className="border-b border-border-subtle bg-canvas">
       <div className="mx-auto flex h-16 w-full max-w-[1080px] items-center justify-between px-5 md:px-6">
         <Wordmark />
-        <span className="text-[12px] leading-none text-caption">제안 시연용 데모</span>
+        <span className="text-[13px] leading-none text-caption">제안 시연용 데모</span>
       </div>
     </header>
   );

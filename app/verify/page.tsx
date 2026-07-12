@@ -15,13 +15,13 @@ export default function VerifyPage() {
           <div className="flex items-center gap-2">
             <Link
               href="/"
-              className="rounded-sm text-[15px] font-bold tracking-tight text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              className="rounded-sm text-[16px] font-bold tracking-tight text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               SEN배지
             </Link>
-            <span className="text-[13px] text-muted">공개 검증</span>
+            <span className="text-[14px] text-muted">공개 검증</span>
           </div>
-          <span className="flex items-center gap-1 text-[12px] text-caption">
+          <span className="flex items-center gap-1 text-[13px] text-caption">
             <Lock size={13} strokeWidth={2} aria-hidden />
             로그인 불필요
           </span>

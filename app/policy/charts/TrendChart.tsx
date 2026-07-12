@@ -23,7 +23,7 @@ export function TrendChart({ data }: { data: number[] }) {
           <circle key={i} cx={p[0]} cy={p[1]} r="2.5" fill="var(--color-brand)" />
         ))}
       </svg>
-      <div className="mt-1 flex justify-between px-1 text-[11px] text-caption">
+      <div className="mt-1 flex justify-between px-1 text-[12px] text-caption">
         {MONTHS.filter((_, i) => i % 2 === 0).map((m) => (
           <span key={m}>{m}월</span>
         ))}

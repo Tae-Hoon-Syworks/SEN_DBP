@@ -10,8 +10,8 @@ export function AreaBars({ onSelect }: { onSelect?: (area: string) => void }) {
         const row = (
           <>
             <div className="flex items-baseline justify-between">
-              <span className="text-[13px] text-foreground">{a.area}</span>
-              <span className="text-[13px] tabular-nums text-muted">{a.value}%</span>
+              <span className="text-[14px] text-foreground">{a.area}</span>
+              <span className="text-[14px] tabular-nums text-muted">{a.value}%</span>
             </div>
             <div className="mt-1 h-2 overflow-hidden rounded-full bg-surface">
               <div

@@ -55,7 +55,7 @@ function DensityCell({ value, label }: { value: number; label: string }) {
   return (
     <div
       aria-label={`${label} 도달 ${Math.round(value * 100)}%`}
-      className="flex h-9 items-center justify-center rounded-sm border border-border-subtle text-[10px] tabular-nums"
+      className="flex h-9 items-center justify-center rounded-sm border border-border-subtle text-[11px] tabular-nums"
       style={{ backgroundColor: DENSITY_RAMP[idx], color: idx >= 3 ? "#ffffff" : "#333333" }}
     >
       {Math.round(value * 100)}
@@ -91,7 +91,7 @@ export function GrowthMap({
           <div className={`${gridCols} mb-2`}>
             <div />
             {GROWTH_LEVELS.map((l) => (
-              <div key={l} className="text-center text-[13px] font-medium text-muted">
+              <div key={l} className="text-center text-[14px] font-medium text-muted">
                 {l}
               </div>
             ))}
@@ -99,7 +99,7 @@ export function GrowthMap({
           <div className="space-y-2">
             {rows.map((ai) => (
               <div key={ai} className={`${gridCols} items-center`}>
-                <div className="truncate pr-1 text-[13px] text-foreground">{GROWTH_AREAS[ai]}</div>
+                <div className="truncate pr-1 text-[14px] text-foreground">{GROWTH_AREAS[ai]}</div>
                 {GROWTH_LEVELS.map((_, li) => {
                   const label = `${GROWTH_AREAS[ai]} ${GROWTH_LEVELS[li]}`;
                   if (density) {
@@ -118,14 +118,14 @@ export function GrowthMap({
               </div>
             ))}
             {rows.length === 0 && (
-              <p className="py-6 text-center text-[13px] text-muted">일치하는 영역이 없어요.</p>
+              <p className="py-6 text-center text-[14px] text-muted">일치하는 영역이 없어요.</p>
             )}
           </div>
         </div>
       </div>
 
       {legend && (
-        <div className="mt-4 flex flex-wrap items-center gap-4 text-[12px] text-muted">
+        <div className="mt-4 flex flex-wrap items-center gap-4 text-[13px] text-muted">
           <span className="flex items-center gap-1.5">
             <span className="flex h-4 w-4 items-center justify-center rounded-sm bg-brand text-on-brand">
               <Check size={11} strokeWidth={3} />

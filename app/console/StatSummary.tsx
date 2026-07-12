@@ -14,8 +14,8 @@ export function StatSummary({ summary }: { summary: IssuingSummary }) {
           key={key}
           className="rounded-md border border-border-subtle bg-canvas p-5"
         >
-          <dt className="text-[13px] text-muted">{label}</dt>
-          <dd className="mt-2 text-[28px] font-bold leading-none tracking-tight text-foreground tabular-nums">
+          <dt className="text-[14px] text-muted">{label}</dt>
+          <dd className="mt-2 text-[29px] font-bold leading-none tracking-tight text-foreground tabular-nums">
             {summary[key].toLocaleString("ko-KR")}
           </dd>
         </div>

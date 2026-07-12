@@ -48,12 +48,12 @@ export function GrowthRecommend() {
         <div className="mx-auto flex h-14 w-full max-w-[1080px] items-center gap-3 px-5 md:px-6">
           <Link
             href="/portal"
-            className="inline-flex items-center gap-1 rounded-sm text-[13px] text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="inline-flex items-center gap-1 rounded-sm text-[14px] text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             <ChevronLeft size={16} strokeWidth={2} />
             홈
           </Link>
-          <span className="flex items-center gap-1.5 text-[15px] font-medium text-foreground">
+          <span className="flex items-center gap-1.5 text-[16px] font-medium text-foreground">
             <Sparkles size={16} strokeWidth={2} className="text-brand" aria-hidden />
             AI 성장 추천
           </span>
@@ -62,7 +62,7 @@ export function GrowthRecommend() {
 
       <main className="mx-auto w-full max-w-[1080px] px-5 pb-16 md:px-6">
         <div className="mt-6 flex items-center gap-3 border-b border-border-subtle pb-3">
-          <span className="text-[12px] text-caption">상태 미리보기</span>
+          <span className="text-[13px] text-caption">상태 미리보기</span>
           <div className="flex flex-wrap gap-1">
             {views.map((v) => (
               <button
@@ -70,7 +70,7 @@ export function GrowthRecommend() {
                 type="button"
                 onClick={() => setView(v.id)}
                 aria-pressed={view === v.id}
-                className={`h-7 rounded-full px-3 text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                className={`h-7 rounded-full px-3 text-[14px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
                   view === v.id ? "bg-foreground text-canvas" : "bg-surface text-foreground hover:bg-hairline"
                 }`}
               >
@@ -82,11 +82,11 @@ export function GrowthRecommend() {
 
         {view === "error" ? (
           <div className="mt-6 rounded-md border border-border-subtle px-5 py-14 text-center">
-            <p className="text-[15px] text-foreground">추천을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>
+            <p className="text-[16px] text-foreground">추천을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>
             <button
               type="button"
               onClick={() => setView("default")}
-              className="mt-3 rounded-sm text-[14px] font-medium text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              className="mt-3 rounded-sm text-[15px] font-medium text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               다시 시도
             </button>
@@ -94,20 +94,20 @@ export function GrowthRecommend() {
         ) : (
           <>
             <section className="pt-8">
-              <p className="flex items-center gap-2 text-[14px] text-muted">
+              <p className="flex items-center gap-2 text-[15px] text-muted">
                 {teacher.name}의 현재 단계
                 <span className="font-medium text-foreground">{diagnosis.stageLabel}</span>
                 <StageDots stage={diagnosis.stage} />
               </p>
-              <h1 className="mt-2 text-[22px] font-bold leading-[1.4] text-foreground">
+              <h1 className="mt-2 text-[23px] font-bold leading-[1.4] text-foreground">
                 {view === "loading" ? "성장 단계를 진단하고 있어요…" : diagnosis.line}
               </h1>
             </section>
 
             <div className="mt-6 grid gap-8 lg:grid-cols-2">
               <section>
-                <h2 className="text-[17px] font-bold text-foreground">성장 지도</h2>
-                <p className="mt-1 text-[13px] text-muted">✦ 표시가 지금 채우면 좋은 다음 목표예요.</p>
+                <h2 className="text-[18px] font-bold text-foreground">성장 지도</h2>
+                <p className="mt-1 text-[14px] text-muted">✦ 표시가 지금 채우면 좋은 다음 목표예요.</p>
                 <div className="mt-4">
                   {view === "loading" ? (
                     <GrowthMapSkeleton />
@@ -116,7 +116,7 @@ export function GrowthRecommend() {
                   )}
                 </div>
                 {view !== "loading" && (
-                  <div className="mt-4 flex flex-wrap items-center gap-4 text-[12px] text-muted">
+                  <div className="mt-4 flex flex-wrap items-center gap-4 text-[13px] text-muted">
                     <span className="flex items-center gap-1.5">
                       <span className="flex h-4 w-4 items-center justify-center rounded-sm bg-brand text-on-brand">
                         <Check size={11} strokeWidth={3} />
@@ -138,7 +138,7 @@ export function GrowthRecommend() {
               </section>
 
               <section>
-                <h2 className="text-[17px] font-bold text-foreground">다음 배지 추천</h2>
+                <h2 className="text-[18px] font-bold text-foreground">다음 배지 추천</h2>
                 <div className="mt-4 space-y-3">
                   {view === "loading"
                     ? Array.from({ length: 2 }).map((_, i) => (
@@ -153,14 +153,14 @@ export function GrowthRecommend() {
                                 <Award size={22} strokeWidth={1.75} />
                               </span>
                               <div className="min-w-0">
-                                <h3 className="text-[15px] font-bold text-foreground">{r.badge}</h3>
-                                <p className="mt-0.5 text-[13px] leading-relaxed text-muted">
+                                <h3 className="text-[16px] font-bold text-foreground">{r.badge}</h3>
+                                <p className="mt-0.5 text-[14px] leading-relaxed text-muted">
                                   <span className="text-foreground">왜?</span> {r.reason}
                                 </p>
                               </div>
                             </div>
                             <div className="mt-3 flex items-center justify-between gap-3 border-t border-border-subtle pt-3">
-                              <span className="flex min-w-0 items-center gap-1.5 text-[13px] text-muted">
+                              <span className="flex min-w-0 items-center gap-1.5 text-[14px] text-muted">
                                 <GraduationCap size={15} strokeWidth={2} className="shrink-0" aria-hidden />
                                 <span className="truncate">{r.course}</span>
                               </span>
@@ -168,7 +168,7 @@ export function GrowthRecommend() {
                                 type="button"
                                 onClick={() => apply(r.id)}
                                 disabled={done}
-                                className={`inline-flex h-9 shrink-0 items-center gap-1 rounded-sm px-4 text-[14px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                                className={`inline-flex h-9 shrink-0 items-center gap-1 rounded-sm px-4 text-[15px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
                                   done
                                     ? "bg-surface text-muted"
                                     : "border border-hairline bg-canvas text-foreground hover:bg-surface"
@@ -188,7 +188,7 @@ export function GrowthRecommend() {
                         );
                       })}
                 </div>
-                <p className="mt-3 text-[12px] text-caption">
+                <p className="mt-3 text-[13px] text-caption">
                   추천은 이수 이력을 바탕으로 한 참고 정보예요. 연수 신청은 연수 시스템으로 연결됩니다.
                 </p>
               </section>
@@ -197,7 +197,7 @@ export function GrowthRecommend() {
             <div className="mt-8 border-t border-border-subtle pt-6">
               <Link
                 href="/portal/portfolio"
-                className="inline-flex h-11 items-center gap-1.5 rounded-sm bg-brand px-5 text-[15px] font-bold text-on-brand transition-colors hover:bg-brand-hover active:bg-brand-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                className="inline-flex h-11 items-center gap-1.5 rounded-sm bg-brand px-5 text-[16px] font-bold text-on-brand transition-colors hover:bg-brand-hover active:bg-brand-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               >
                 포트폴리오 만들기
                 <ChevronRight size={18} strokeWidth={2.25} />

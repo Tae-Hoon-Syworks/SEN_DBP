@@ -11,8 +11,8 @@ export function DistrictHeatmap({ onSelect }: { onSelect?: (name: string) => voi
           const light = idx >= 3;
           const content = (
             <>
-              <span className="text-[12px] font-medium leading-tight">{d.name}</span>
-              <span className="text-[11px] tabular-nums opacity-90">{d.rate}%</span>
+              <span className="text-[13px] font-medium leading-tight">{d.name}</span>
+              <span className="text-[12px] tabular-nums opacity-90">{d.rate}%</span>
             </>
           );
           const style = { backgroundColor: bg, color: light ? "#ffffff" : "#333333" };
@@ -36,7 +36,7 @@ export function DistrictHeatmap({ onSelect }: { onSelect?: (name: string) => voi
           );
         })}
       </div>
-      <div className="mt-3 flex items-center gap-2 text-[12px] text-muted">
+      <div className="mt-3 flex items-center gap-2 text-[13px] text-muted">
         <span>낮음</span>
         <div className="flex gap-0.5">
           {HEAT_RAMP.map((c) => (

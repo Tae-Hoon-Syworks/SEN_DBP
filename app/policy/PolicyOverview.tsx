@@ -18,12 +18,12 @@ const views: { id: View; label: string }[] = [
 ];
 
 const filterCls =
-  "h-9 rounded-sm border border-hairline bg-canvas px-3 text-[13px] text-foreground outline-none transition-colors focus:border-brand focus:ring-2 focus:ring-brand";
+  "h-9 rounded-sm border border-hairline bg-canvas px-3 text-[14px] text-foreground outline-none transition-colors focus:border-brand focus:ring-2 focus:ring-brand";
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="rounded-lg border border-border-subtle p-5">
-      <h2 className="text-[15px] font-bold text-foreground">{title}</h2>
+      <h2 className="text-[16px] font-bold text-foreground">{title}</h2>
       <div className="mt-4">{children}</div>
     </section>
   );
@@ -46,11 +46,11 @@ export function PolicyOverview() {
         <div className="mx-auto flex h-16 w-full max-w-[1080px] flex-wrap items-center gap-3 px-5 md:px-6">
           <Link
             href="/"
-            className="rounded-sm text-[18px] font-bold tracking-tight text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="rounded-sm text-[19px] font-bold tracking-tight text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             SEN배지
           </Link>
-          <span className="text-[13px] text-muted">정책</span>
+          <span className="text-[14px] text-muted">정책</span>
           <div className="ml-auto flex flex-wrap items-center gap-2">
             <select aria-label="유형" defaultValue="교원" className={filterCls}>
               <option>전체</option>
@@ -71,7 +71,7 @@ export function PolicyOverview() {
             <button
               type="button"
               onClick={exportReport}
-              className="inline-flex h-9 items-center gap-1.5 rounded-sm border border-hairline bg-canvas px-3 text-[13px] font-medium text-foreground transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              className="inline-flex h-9 items-center gap-1.5 rounded-sm border border-hairline bg-canvas px-3 text-[14px] font-medium text-foreground transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               <Download size={15} strokeWidth={2} />
               {exported ? "내보내기 요청됨" : "내보내기"}
@@ -82,7 +82,7 @@ export function PolicyOverview() {
 
       <main className="mx-auto w-full max-w-[1080px] px-5 pb-16 md:px-6">
         <div className="mt-6 flex items-center gap-3 border-b border-border-subtle pb-3">
-          <span className="text-[12px] text-caption">상태 미리보기</span>
+          <span className="text-[13px] text-caption">상태 미리보기</span>
           <div className="flex flex-wrap gap-1">
             {views.map((v) => (
               <button
@@ -90,7 +90,7 @@ export function PolicyOverview() {
                 type="button"
                 onClick={() => setView(v.id)}
                 aria-pressed={view === v.id}
-                className={`h-7 rounded-full px-3 text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                className={`h-7 rounded-full px-3 text-[14px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
                   view === v.id ? "bg-foreground text-canvas" : "bg-surface text-foreground hover:bg-hairline"
                 }`}
               >
@@ -102,11 +102,11 @@ export function PolicyOverview() {
 
         {view === "error" ? (
           <div className="mt-6 rounded-md border border-border-subtle px-5 py-14 text-center">
-            <p className="text-[15px] text-foreground">데이터를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>
+            <p className="text-[16px] text-foreground">데이터를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>
             <button
               type="button"
               onClick={() => setView("default")}
-              className="mt-3 rounded-sm text-[14px] font-medium text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              className="mt-3 rounded-sm text-[15px] font-medium text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               다시 시도
             </button>
@@ -122,12 +122,12 @@ export function PolicyOverview() {
                   onClick={drill}
                   className="rounded-lg border border-border-subtle p-4 text-left transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 >
-                  <p className="text-[13px] text-muted">{k.label}</p>
-                  <p className="mt-1.5 text-[26px] font-bold leading-none text-foreground tabular-nums">
+                  <p className="text-[14px] text-muted">{k.label}</p>
+                  <p className="mt-1.5 text-[27px] font-bold leading-none text-foreground tabular-nums">
                     {view === "loading" ? "–" : k.value}
                   </p>
                   {k.delta && view !== "loading" && (
-                    <p className="mt-2 inline-flex items-center gap-0.5 text-[12px] text-muted">
+                    <p className="mt-2 inline-flex items-center gap-0.5 text-[13px] text-muted">
                       <ArrowUp size={12} strokeWidth={2.5} />
                       {k.delta}
                     </p>
@@ -155,17 +155,17 @@ export function PolicyOverview() {
 
             <section className="mt-4 rounded-lg border border-border-subtle p-5">
               <div className="flex items-center justify-between">
-                <h2 className="text-[15px] font-bold text-foreground">자치구별 참여율</h2>
+                <h2 className="text-[16px] font-bold text-foreground">자치구별 참여율</h2>
                 <button
                   type="button"
                   onClick={drill}
-                  className="inline-flex items-center gap-0.5 rounded-sm text-[13px] font-medium text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  className="inline-flex items-center gap-0.5 rounded-sm text-[14px] font-medium text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 >
                   자세히
                   <ChevronRight size={15} strokeWidth={2.25} />
                 </button>
               </div>
-              <p className="mt-1 text-[13px] text-muted">
+              <p className="mt-1 text-[14px] text-muted">
                 자치구 간 참여율 격차가 드러나요. 칸을 누르면 드릴다운해요.
               </p>
               <div className="mt-4">
