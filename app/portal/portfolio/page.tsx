@@ -1,12 +1,9 @@
-import { ComingSoon } from "../../components/ComingSoon";
+import { PortfolioBuilder } from "./PortfolioBuilder";
 
-// S005 포트폴리오 만들기 & 공유 — 교원 여정 ④. 목업 예정.
+/**
+ * Screen S005 — 포트폴리오 만들기 & 공유 (교원 여정 ④)
+ * 배지를 골라 담아 자동 요약이 붙은 포트폴리오를 만들고, 로그인 없이 검증까지 볼 수 있는 공유 링크·QR을 생성한다.
+ */
 export default function PortfolioPage() {
-  return (
-    <ComingSoon
-      screenId="S005 · 교원 여정"
-      title="포트폴리오 만들기 & 공유"
-      description="배지를 골라 담아 자동 요약이 붙은 포트폴리오를 만들고 공유 링크를 생성하는 화면이에요. 곧 준비됩니다."
-    />
-  );
+  return <PortfolioBuilder />;
 }
