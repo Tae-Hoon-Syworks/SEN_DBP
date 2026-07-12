@@ -55,18 +55,18 @@ tokens:
     prominent: "0 4px 16px rgba(0,0,0,0.12)"
   components_harvested: true
   components:
-    button-primary: { type: button, bg: "#175cd3", fg: "#ffffff", radius: "4px", height: "48px", font: "16px / 700", states: "hover #1656c6, pressed #1451ba, disabled #dadce0", use: "Primary action CTA" }
+    button-primary: { type: button, bg: "#175cd3", fg: "#ffffff", radius: "4px", height: "48px", font: "17px / 700", states: "hover #1656c6, pressed #1451ba, disabled #dadce0", use: "Primary action CTA" }
     button-secondary: { type: button, bg: "#ffffff", fg: "#333333", border: "1px solid #dadce0", radius: "4px", states: "hover #f5f6f7", use: "취소, 닫기, secondary action" }
-    button-ghost: { type: button, bg: "transparent", fg: "#175cd3", padding: "8px 12px", font: "14px / 500", use: "더보기, 전체보기 expand affordance" }
+    button-ghost: { type: button, bg: "transparent", fg: "#175cd3", padding: "8px 12px", font: "15px / 500", use: "더보기, 전체보기 expand affordance" }
     chip: { type: badge, bg: "#f5f6f7", fg: "#333333", radius: "9999px", height: "32px", padding: "0 14px", active: "bg #175cd3, fg #ffffff", use: "Category / filter chip" }
-    input-emphasis: { type: input, bg: "#ffffff", fg: "#333333", border: "2px solid #175cd3", height: "56px", padding: "0 56px 0 16px", font: "17px / 400", use: "Emphasis input for badge search / lookup" }
+    input-emphasis: { type: input, bg: "#ffffff", fg: "#333333", border: "2px solid #175cd3", height: "56px", padding: "0 56px 0 16px", font: "18px / 400", use: "Emphasis input for badge search / lookup" }
     input: { type: input, bg: "#ffffff", border: "1px solid #dadce0", radius: "4px", height: "40px", padding: "0 12px", focus: "2px solid #175cd3", use: "Standard text input" }
     card: { type: card, bg: "#ffffff", border: "1px solid #e9ebee", radius: "4px", padding: "16px", use: "Badge card / content card" }
     card-grid: { type: card, bg: "#ffffff", border: "1px solid #e9ebee", radius: "8px", use: "Badge grid item (내 배지 모음)" }
     tile: { type: card, bg: "#ffffff", radius: "16px", padding: "16px", shadow: "0 1px 2px rgba(0,0,0,0.06) on hover", use: "Navigation tile (바로가기)" }
     badge-status: { type: badge, bg: "#ffffff", fg: "#175cd3", border: "1px solid #175cd3", radius: "2px", use: "Status / verification label (공식 인증)" }
-    tab: { type: tab, fg: "#5f6368", font: "16px / 400", active: "fg #175cd3, weight 700, 3px brand underline", use: "Section tabs" }
-    toast: { type: toast, bg: "#333333", fg: "#ffffff", font: "14px / 400", use: "Save / verification confirmation, 2.5s dismiss" }
+    tab: { type: tab, fg: "#5f6368", font: "17px / 400", active: "fg #175cd3, weight 700, 3px brand underline", use: "Section tabs" }
+    toast: { type: toast, bg: "#333333", fg: "#ffffff", font: "15px / 400", use: "Save / verification confirmation, 2.5s dismiss" }
 ---
 
 ## 1. Visual Theme & Atmosphere
@@ -153,7 +153,7 @@ SEN Blue appears on three roles only: (1) the wordmark itself, (2) verification 
 - Text: `#ffffff`
 - Radius: 4px (default), 8px (large card CTA)
 - Min-height: 48px (large), 40px (medium), 32px (small)
-- Font: 16px weight 700 (large), 14px weight 700 (medium)
+- Font: 17px weight 700 (large), 15px weight 700 (medium)
 - Hover: ~6% darken (`#1656c6`)
 - Pressed: ~12% darken (`#1451ba`)
 - Disabled: `#dadce0` background, `#999999` text
@@ -178,7 +178,7 @@ SEN Blue appears on three roles only: (1) the wordmark itself, (2) verification 
 - Background: transparent
 - Text: `#175CD3` (or `#333333` for neutral surfaces)
 - Padding: 8px 12px
-- Font: 13–14px weight 500
+- Font: 14–15px weight 500
 - Use: "더보기 →", "전체보기" — list-end expand affordances
 
 **Pill Quick Action**
@@ -196,7 +196,7 @@ SEN Blue appears on three roles only: (1) the wordmark itself, (2) verification 
 - Border-radius: small (typically 0–4px on desktop, slightly rounded on mobile)
 - Height: 50–58px as a page-level lookup; 44–48px in a top bar
 - Padding: 0 16px (left), 0 56px (right, leaving room for the submit button)
-- Font: 17–20px weight 400, color `#333333`, placeholder `#999999`
+- Font: 18–21px weight 400, color `#333333`, placeholder `#999999`
 - Inside-right: blue submit button (see above) — the button sits *inside* the blue frame, not after it
 - Use: The primary badge / verification lookup affordance. Give it visual weight; it is the one input that earns the brand blue.
 
@@ -207,7 +207,7 @@ SEN Blue appears on three roles only: (1) the wordmark itself, (2) verification 
 - Height: 40px (default), 48px (large form)
 - Padding: 0 12px
 - Focus: 2px solid `#175CD3` (focus ring uses brand blue)
-- Error: 1px solid `#e74c3c` border, 13px red helper text below
+- Error: 1px solid `#e74c3c` border, 14px red helper text below
 - Use: Login forms, profile fields, application forms
 
 **Textarea**
@@ -222,8 +222,8 @@ SEN Blue appears on three roles only: (1) the wordmark itself, (2) verification 
 - Border: 1px solid `#e9ebee` (or no border, divider-only)
 - Radius: 4–8px
 - Padding: 16px
-- Title: 17px weight 700 `#333333`, 2-line clamp (badge name)
-- Issuer + date: 12px weight 400 `#767676` (발급기관 · 발급일)
+- Title: 18px weight 700 `#333333`, 2-line clamp (badge name)
+- Issuer + date: 13px weight 400 `#767676` (발급기관 · 발급일)
 - Thumbnail: 16:9 or 4:3, 4px radius (badge artwork or content image)
 - Use: 배지 카드, 안내·소식 카드
 
@@ -232,8 +232,8 @@ SEN Blue appears on three roles only: (1) the wordmark itself, (2) verification 
 - Border: 1px solid `#e9ebee`
 - Radius: 8px
 - Thumbnail: 1:1, 8px radius, top (badge artwork)
-- Title: 14px weight 400 `#333333`, 2-line clamp (badge name)
-- Issuer emphasis: 16px weight 700 `#333333` (발급기관)
+- Title: 15px weight 400 `#333333`, 2-line clamp (badge name)
+- Issuer emphasis: 17px weight 700 `#333333` (발급기관)
 - Status badge: blue `#175CD3` (유효) or red `#e74c3c` (만료) pill
 - Use: 내 배지 모음 grid items
 
@@ -242,7 +242,7 @@ SEN Blue appears on three roles only: (1) the wordmark itself, (2) verification 
 - Radius: 12–16px
 - Padding: 16–20px
 - Icon: 32–40px, brand-colored where applicable
-- Label: 13px weight 500 `#333333`, centered
+- Label: 14px weight 500 `#333333`, centered
 - Use: 내 배지 / 진위 확인 / 발급 신청 / 성장 기록 tiles — the quick grid users scan at a glance
 
 ### Badges & Chips
@@ -265,12 +265,12 @@ SEN Blue appears on three roles only: (1) the wordmark itself, (2) verification 
 **Global Top Bar**
 - Background: `#ffffff`
 - Logo (SEN배지 wordmark): blue `#175CD3`, solid letterforms, ~24–28px height
-- Service links: `#333333` weight 400, 14px, separated by `·` middle dot
+- Service links: `#333333` weight 400, 15px, separated by `·` middle dot
 - Active link: `#175CD3` (rare on chrome — usually reserved for the active section tab)
 - Height: ~56–64px on desktop, 50–56px on mobile
 
 **Section Tabs (내 배지 / 진위 확인 / 발급 …)**
-- Inactive: `#5f6368` weight 400, 16px
+- Inactive: `#5f6368` weight 400, 17px
 - Active: `#175CD3` weight 700 with 3px blue underline
 - Padding: 0 16px, height 48px
 - Hover: `#333333` color shift
@@ -278,8 +278,8 @@ SEN Blue appears on three roles only: (1) the wordmark itself, (2) verification 
 
 **Footer**
 - Background: `#ffffff` or very pale gray
-- Links: `#5f6368` 12–13px weight 400
-- Logo lockup with copyright in `#999999` 12px
+- Links: `#5f6368` 13–14px weight 400
+- Logo lockup with copyright in `#999999` 13px
 
 ## 5. Layout Principles
 
@@ -325,7 +325,7 @@ SEN Blue appears on three roles only: (1) the wordmark itself, (2) verification 
 - Anchor the badge and its verification facts (발급기관·발급일·유효성) as the visual centerpiece
 - Use Pretendard for all body and chrome
 - Reserve serif (Noto Serif KR) for a rare dedicated editorial/landing moment only
-- Use `letter-spacing: -0.34px` on 17px Korean body for a comfortable factual rhythm
+- Use `letter-spacing: -0.34px` on 18px Korean body for a comfortable factual rhythm
 - Show issuer + date (`발급기관`, `발급일`, `유효` status) on every badge card — provenance is non-negotiable
 - Keep badge grids scannable (4–6 col) but never crowded
 - Pair the active tab blue with weight 700 + underline; color alone is not enough
@@ -385,11 +385,11 @@ SEN Blue appears on three roles only: (1) the wordmark itself, (2) verification 
 - Error / invalid: Red (`#e74c3c`)
 
 ### Example Component Prompts
-- "Build the SEN배지 emphasis lookup input: white input with 3px solid `#175CD3` border, 56px tall, 17px text, placeholder `#999`, with a 52px-square `#175CD3` submit button containing a white magnifier icon, flush inside the blue frame on the right."
-- "Create a SEN배지 badge card: white background, 1px solid `#e9ebee` border, 4px radius, 16:9 badge artwork top with 4px radius, badge name 17px weight 700 `#333` with 2-line clamp, issuer `#767676` 12px + middle dot + issue date (발급기관 · 발급일)."
-- "Design a navigation-tile grid: 4-column responsive grid (collapses to 2-col below 480px), each tile 16px radius, white bg, 32px brand-colored icon centered top, 13px weight 500 `#333` label, 16px padding, subtle `0 1px 2px rgba(0,0,0,0.06)` shadow on hover."
-- "Build a section-tab bar (내 배지 / 진위 확인 / 발급): horizontal row, 48px height, inactive tabs `#5f6368` 16px weight 400, active tab `#175CD3` weight 700 with 3px blue underline."
-- "Create a SEN배지 primary CTA: `#175CD3` background, white text 16px weight 700, 48px height, 4px radius, hover `#1656c6`, pressed `#1451ba`, disabled `#dadce0` bg `#999` text."
+- "Build the SEN배지 emphasis lookup input: white input with 3px solid `#175CD3` border, 56px tall, 18px text, placeholder `#999`, with a 52px-square `#175CD3` submit button containing a white magnifier icon, flush inside the blue frame on the right."
+- "Create a SEN배지 badge card: white background, 1px solid `#e9ebee` border, 4px radius, 16:9 badge artwork top with 4px radius, badge name 18px weight 700 `#333` with 2-line clamp, issuer `#767676` 13px + middle dot + issue date (발급기관 · 발급일)."
+- "Design a navigation-tile grid: 4-column responsive grid (collapses to 2-col below 480px), each tile 16px radius, white bg, 32px brand-colored icon centered top, 14px weight 500 `#333` label, 16px padding, subtle `0 1px 2px rgba(0,0,0,0.06)` shadow on hover."
+- "Build a section-tab bar (내 배지 / 진위 확인 / 발급): horizontal row, 48px height, inactive tabs `#5f6368` 17px weight 400, active tab `#175CD3` weight 700 with 3px blue underline."
+- "Create a SEN배지 primary CTA: `#175CD3` background, white text 17px weight 700, 48px height, 4px radius, hover `#1656c6`, pressed `#1451ba`, disabled `#dadce0` bg `#999` text."
 
 ### Iteration Guide
 1. The badge and its verification facts are the brand — a SEN배지 screen that hides who issued it, when, and whether it's valid is wrong
@@ -448,15 +448,15 @@ Where competitor badge platforms lean self-promotional ("자랑하세요 / showc
 | State | Treatment |
 |---|---|
 | **Empty (no badges yet)** | Single line in `#333` body weight 400: `아직 발급된 배지가 없어요.` Followed by a short `#5f6368` line that explains and points forward (`첫 연수를 이수하면 여기에 배지가 발급됩니다.`). No illustration. No CTA. |
-| **Empty (record band, no items)** | One-line `#767676` 13px caption explaining why (`표시할 성장 기록이 아직 없어요.`). Never `데이터가 없습니다`. |
+| **Empty (record band, no items)** | One-line `#767676` 14px caption explaining why (`표시할 성장 기록이 아직 없어요.`). Never `데이터가 없습니다`. |
 | **Empty (first-time user)** | Default state shows a plain-language intro to digital badges (`디지털 배지는 당신의 학습과 역량을 공식적으로 증명하는 기록이에요.`) — the concept explanation *is* the empty-state default. |
 | **Loading (lookup suggestions)** | Suggestions skeleton: 3 rows of `#f5f6f7` blocks at 36px height, no shimmer. Resolves <120ms typically. |
 | **Loading (badge list first paint)** | Section-tab bar renders immediately with cached labels; badge rows render as gray `#f5f6f7` skeleton blocks matching final card geometry (1:1 badge thumb + 2 text lines). |
 | **Loading (infinite scroll)** | 24px gray spinner centered at list bottom. No overlay. Existing rows stay visible. |
-| **Error (badge load)** | Body sentence in `#333` 16px: `배지를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.` With small text-only retry link in `#175CD3` (`다시 시도`). |
-| **Error (network / blocking)** | Full-card centered message: `#333` 18px weight 700 title, `#5f6368` 14px subline, primary CTA `#175CD3` (`새로고침`). |
-| **Error (inline form field)** | Input border becomes `#e74c3c` 1px, helper text below in red 13px (`입력한 정보를 다시 확인해 주세요.`). One sentence, blameless, action-oriented. |
-| **Success (issuance / save)** | Brief 2.5s toast: `#333333` background, white 14px text, bottom-center, no icon. Single sentence (`성장 기록에 배지가 더해졌습니다.`). |
+| **Error (badge load)** | Body sentence in `#333` 17px: `배지를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.` With small text-only retry link in `#175CD3` (`다시 시도`). |
+| **Error (network / blocking)** | Full-card centered message: `#333` 19px weight 700 title, `#5f6368` 15px subline, primary CTA `#175CD3` (`새로고침`). |
+| **Error (inline form field)** | Input border becomes `#e74c3c` 1px, helper text below in red 14px (`입력한 정보를 다시 확인해 주세요.`). One sentence, blameless, action-oriented. |
+| **Success (issuance / save)** | Brief 2.5s toast: `#333333` background, white 15px text, bottom-center, no icon. Single sentence (`성장 기록에 배지가 더해졌습니다.`). |
 | **Disabled** | Background drops to `#dadce0`, text to `#999999`. Geometry stays identical so re-enable doesn't reflow. |
 | **Skeleton** | `#f5f6f7` blocks at exact final dimensions — badge thumbnail box, title line, issuer-meta line. No shimmer on fast screens; 1.2s shimmer where a load is slower. |
 
